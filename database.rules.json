@@ -1,0 +1,28 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "Productos": {
+      ".read": true,
+      "$codigo": {
+        ".write": "$codigo.matches(/^[A-Z0-9-]{2,10}$/)",
+        ".validate": "newData.hasChildren(['Nombre', 'Precio', 'Proveedor', 'Unidades'])",
+        "Nombre": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 60"
+        },
+        "Proveedor": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 60"
+        },
+        "Precio": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000"
+        },
+        "Unidades": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000"
+        },
+        "$otro": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}
